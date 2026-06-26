@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>cryptanalyzer // password strength lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="terminal">
+    <div class="term-bar">
+      <div class="dots"><span></span><span></span><span></span></div>
+      <div class="term-title">cryptanalyzer.sh — password strength lab</div>
+      <div class="term-id">root@kali</div>
+    </div>
+
+    <div class="term-body">
+
+      <header class="head">
+        <p class="eyebrow">$ ./analyze --target=password</p>
+        <h1>Password Strength Analyzer</h1>
+        <p class="sub">Type a password below. Nothing leaves this browser tab — every check runs locally.</p>
+      </header>
+
+      <section class="input-row">
+        <label for="pw" class="visually-hidden">Password to analyze</label>
+        <div class="pw-field">
+          <span class="prompt-glyph">&gt;</span>
+          <input type="text" id="pw" autocomplete="off" spellcheck="false" placeholder="start typing a password..." />
+          <button id="toggleVis" type="button" class="ghost-btn" aria-label="toggle visibility">show</button>
+        </div>
+      </section>
+
+      <section class="meter-section" aria-live="polite">
+        <div class="meter-track">
+          <div class="meter-fill" id="meterFill"></div>
+        </div>
+        <div class="meter-labels">
+          <span id="verdict">— waiting for input —</span>
+          <span id="entropyLabel">0.0 bits</span>
+        </div>
+      </section>
+
+      <section class="grid">
+
+        <div class="panel">
+          <h2>analysis log</h2>
+          <ul class="checklist" id="checklist">
+            <li data-key="length"><span class="mark">·</span> at least 12 characters</li>
+            <li data-key="lower"><span class="mark">·</span> lowercase letters</li>
+            <li data-key="upper"><span class="mark">·</span> uppercase letters</li>
+            <li data-key="digit"><span class="mark">·</span> digits</li>
+            <li data-key="symbol"><span class="mark">·</span> symbols</li>
+            <li data-key="nocommon"><span class="mark">·</span> not in common/breached list</li>
+            <li data-key="nopattern"><span class="mark">·</span> no obvious sequences or repeats</li>
+            <li data-key="reuse"><span class="mark">·</span> not reused from your saved list</li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <h2>suggested alternatives</h2>
+          <p class="panel-hint">Stronger passwords generated from the same rough shape, using a CSPRNG.</p>
+          <div class="suggestions" id="suggestions">
+            <div class="sugg-row placeholder">generate to see suggestions →</div>
+          </div>
+          <button id="genBtn" class="primary-btn" type="button">generate suggestions</button>
+        </div>
+
+      </section>
+
+      <section class="panel reuse-panel">
+        <h2>uniqueness check (optional, local-only)</h2>
+        <p class="panel-hint">
+          Simulates "don't reuse old passwords" — like a real DB lookup, but stored only in this browser tab
+          (cleared on refresh, never sent anywhere).
+        </p>
+        <div class="reuse-row">
+          <input type="text" id="saveField" placeholder="paste/type a password you've used before" autocomplete="off" spellcheck="false">
+          <button id="saveBtn" class="ghost-btn" type="button">add to my list</button>
+          <button id="clearBtn" class="ghost-btn danger" type="button">clear list</button>
+        </div>
+        <div class="saved-count" id="savedCount">0 passwords stored in this session</div>
+      </section>
+
+      <footer class="foot">
+        <span>local-only · no network calls · no logging</span>
+      </footer>
+
+    </div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
